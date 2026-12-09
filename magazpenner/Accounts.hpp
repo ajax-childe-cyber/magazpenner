@@ -30,6 +30,9 @@ extern std::unordered_set<wchar_t> passSymbols;
 void ShowUsers(int mode = 0);
 void ChangeAccount();
 void CreateNewAccount();
+void ChangePass();
+void ChangeStatus();
+void DeleteAccount();
 
 
 void CreateSet();

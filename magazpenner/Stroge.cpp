@@ -72,7 +72,7 @@ void ShopStorage(int mode)
 				<< L"\n";
 		}
 		std::wcout << L"\n\n";
-		system("pause");
+		
 	}
 	else if (mode == 1)
 	{
