@@ -13,6 +13,7 @@ double cashBox = rand() % 5000 + 10000;
 void Selling()
 {
 	std::wstring chooseId, chooseCount;
+	size_t count;
 	int id = 0;
 	bool isSellingBegin = false;
 
@@ -50,7 +51,17 @@ void Selling()
 				}
 				else if (IsNumber(chooseCount))
 				{
+					count = std::stoull(chooseCount);
+					if (count < 1 || count > countArr[id])
+					{
+						std::wcout << "Ошибка кол-ва. Осталось на складе " << countArr[id]
+							<< L"\n";
+						Sleep(1000);
+					}
+					else
+					{
 
+					}
 				}
 			}
 		}
