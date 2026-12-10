@@ -10,7 +10,7 @@
 void Getline(std::wstring& str);
 bool IsNumber(const std::wstring& str);
 bool IsNotSame(const std::wstring& chooseName, std::wstring* nameArr,size_t commonSize);
-
+int IsNotSame(const int& id, size_t* idArrCheak, size_t sizeArrCheak);
 __forceinline void Err()
 {
 	std::wcout << L"Некорекктный ввод\n";

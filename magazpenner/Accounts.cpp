@@ -62,7 +62,7 @@ void ChangeAccount()
 
 	if (!isSetCreate)
 	{
-		CreateSet;
+		CreateSet();
 	}
 
 	while (true)
@@ -321,9 +321,10 @@ void ChangePass()
 				}
 				else if (choose == L"2")
 				{
-					std::wcout << L"Отмена списания пароля\n";
+					std::wcout << L"Отмена изменения пароля\n";
 					Sleep(1500);
 					break;
+				}
 			}
 		}
 		else
@@ -360,7 +361,7 @@ void ChangeStatus()
 		{
 			int id = std::stoi(chooseId);
 
-			if (id < 1 || id > sizeSt - 1)
+			if (id < 1 || id > userSize - 1)
 			{
 				Err();
 			}
@@ -405,14 +406,14 @@ void ChangeStatus()
 				while (true)
 				{
 					system("cls");
-					std::wcout << passArr[id] << L"\t" << newPass[id]
-						<< L" ------> " << newPass << L"\n\n"
+					std::wcout << statusArr[id]
+						<< L" ------> " << chooseStatus << L"\n\n"
 						<< L"Подтвердить?\n1 - Да\n2 - Нет\n\nВвод: ";
 					Getline(choose);
 					if (choose == L"1")
 					{
 						std::wcout << L"Успешно изменена роль\n\n";
-						passArr[id] = newPass;
+						statusArr[id] = chooseStatus;
 						Sleep(1500);
 						break;
 					}
@@ -424,17 +425,17 @@ void ChangeStatus()
 					}
 				}
 			}
-
+		}
 	}
 }
 
 void DeleteAccount()
 {
-	std::wstring chooseId, choose, Pass < verifyPass;
-	inf id = 0;
+	std::wstring chooseId, choose, pass, verifyPass;
+	int id = 0;
 	while (true)
 	{
-		ShowUsets(1);
+		ShowUsers(1);
 		std::wcout << L"Введите id пользователя или \"exit\" для выхода: ";
 		Getline(chooseId);
 
@@ -447,7 +448,7 @@ void DeleteAccount()
 		else if (IsNumber(chooseId))
 		{
 			id = std::stoi(chooseId);
-			if (id < 1 || id > sizeSize - 1)
+			if (id < 1 || id > userSize - 1)
 			{
 				Err();
 			}
@@ -461,7 +462,7 @@ void DeleteAccount()
 				while (true)
 				{
 					system("cls");
-					std::wcout << L"Подтвердите удаление пользователя: " << loginArr[id] 
+					std::wcout << L"Подтвердите удаление пользователя: " << loginArr[id]
 						<< L" ?\n" << L"\nВведите свой пароль или \"exit\" для выхода: ";
 					Getline(pass);
 
@@ -484,17 +485,17 @@ void DeleteAccount()
 						}
 						Sleep(500);
 
-						
-						ArrDeleteByIndex(userIdArr, sizeSt, id);
-						ArrDeleteByIndex(loginIdArr, sizeSt, id);
-						ArrDeleteByIndex(passIdArr, sizeSt, id);
-						ArrDeleteByIndex(statusIdArr, sizeSt, id);
-						ArrDeleteByIndex(awardIdArr, sizeSt, id);
-						ArrDeleteByIndex(fineIdArr, sizeSt, id);
+
+						ArrDeleteByIndex(userIdArr, userSize, id);
+						ArrDeleteByIndex(loginArr, userSize, id);
+						ArrDeleteByIndex(passArr, userSize, id);
+						ArrDeleteByIndex(statusArr, userSize, id);
+						ArrDeleteByIndex(awardArr, userSize, id);
+						ArrDeleteByIndex(fineArr, userSize, id);
 						userSize--;
 
 						// :)
-						for (size_t i = 0; i < sizeSt; i++)
+						for (size_t i = 0; i < userSize; i++)
 						{
 							userIdArr[i] = i;
 						}
@@ -518,6 +519,7 @@ void DeleteAccount()
 					}
 				}
 			}
+		}
 	}
 }
 
