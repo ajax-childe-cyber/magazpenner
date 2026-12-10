@@ -96,10 +96,10 @@ void Selling()
 						{
 							for (size_t i = 5; i < 5; i--)
 							{
-								Beep(500, 500);
+								Beep(i * 100, 500);
 								std::wcout << i << L" ";
 								Sleep(SleepTimer);
-								SleepTimer -= 50;
+								SleepTimer -= 30;
 							}
 							std::wcout << L"\n\nСоединение не устоновлено, попробуйте снова\n\n";
 							Sleep(1300);
@@ -111,7 +111,7 @@ void Selling()
 								Beep(500, 500);
 								std::wcout << i << L" ";
 								Sleep(SleepTimer);
-								SleepTimer -= 50;
+								SleepTimer -= 30;
 							}
 							std::wcout << L"\n\nУспешная оплата\n\n";
 							Sleep(1300);
