@@ -32,7 +32,7 @@ void CreateStroge(int mode)
 		nameArr = new std::wstring[sizeSt];
 		countArr = new size_t[sizeSt];
 		priceArr = new double[sizeSt];
-		
+
 
 		FillArray(idArrStatic, idArr, sizeSt);
 		FillArray(nameArrStatic, nameArr, sizeSt);
@@ -72,7 +72,7 @@ void ShopStorage(int mode)
 				<< L"\n";
 		}
 		std::wcout << L"\n\n";
-		
+
 	}
 	else if (mode == 1)
 	{
@@ -114,7 +114,7 @@ void ShopStorage(int mode)
 		for (size_t i = 0; i < sizeSt; i++)
 		{
 			std::wcout << idArr[i] << L"\t" << std::fixed << std::left << std::setw(40)
-				<< nameArr[i] << L"\t"  << std::setprecision(2) << priceArr[i]
+				<< nameArr[i] << L"\t" << std::setprecision(2) << priceArr[i]
 				<< L"\n";
 		}
 		std::wcout << L"\n\n";
@@ -142,7 +142,7 @@ void ShopStorage(int mode)
 		for (size_t i = 0; i < sizeSt; i++)
 		{
 			std::wcout << idArr[i] << L"\t" << std::fixed << std::left << std::setw(40)
-				<< nameArr[i] << L"\t" << std::setprecision(2) 
+				<< nameArr[i] << L"\t" << std::setprecision(2)
 				<< L"\n";
 		}
 		std::wcout << L"\n\n";
@@ -184,11 +184,11 @@ void AddProduct()
 					size_t count = std::stoull(chooseCount);
 					if (count < 0 || count > maxStorageSize - currentStorageSize)
 					{
-						std::wcout << L"Некорректное кол-во! на складе осталось " 
+						std::wcout << L"Некорректное кол-во! на складе осталось "
 							<< maxStorageSize - currentStorageSize << L"свободных мест\n\n";
 						Sleep(2000);
 					}
-					else 
+					else
 					{
 						while (true)
 						{
@@ -196,24 +196,25 @@ void AddProduct()
 								<< L" ------> " << countArr[id] + count << L"\n\n"
 								<< L"Подтвердить?\n1 - Да\n2 - Нет\n\nВвод: ";
 							Getline(choose);
-						}
-						if (choose == L"1")
-						{
-							std::wcout << L"Успешно пополнен\n\n";
-							countArr[id] += count;
-							currentStorageSize += count;
-							Sleep(1500);
-							break;
-						}
-						else if (choose == L"2")
-						{
-							std::wcout << L"Отмена пополнения " << nameArr[id] << L"\n";
-							Sleep(1500);
-							break;
-						}
-						else
-						{
-							Err();
+
+							if (choose == L"1")
+							{
+								std::wcout << L"Успешно пополнен\n\n";
+								countArr[id] += count;
+								currentStorageSize += count;
+								Sleep(1500);
+								break;
+							}
+							else if (choose == L"2")
+							{
+								std::wcout << L"Отмена пополнения " << nameArr[id] << L"\n";
+								Sleep(1500);
+								break;
+							}
+							else
+							{
+								Err();
+							}
 						}
 					}
 				}
@@ -258,7 +259,7 @@ void RemoveProduct()
 					if (count < 0 || count > countArr[id])
 					{
 						std::wcout << L"Некорректное кол-во! на складе осталось "
-							<< maxStorageSize - currentStorageSize << L"ед. товара\n\n";
+							<< countArr[id] << L" ед. товара\n\n";
 						Sleep(2000);
 					}
 					else
@@ -266,27 +267,28 @@ void RemoveProduct()
 						while (true)
 						{
 							system("cls");std::wcout << nameArr[id] << L"\t" << countArr[id]
-								<< L" ------> " << countArr[id] + count << L"\n\n"
+								<< L" ------> " << countArr[id] - count << L"\n\n"
 								<< L"Подтвердить?\n1 - Да\n2 - Нет\n\nВвод: ";
 							Getline(choose);
-						}
-						if (choose == L"1")
-						{
-							std::wcout << L"Успешно списан\n\n";
-							countArr[id] -= count;
-							currentStorageSize -= count;
-							Sleep(1500);
-							break;
-						}
-						else if (choose == L"2")
-						{
-							std::wcout << L"Отмена списания " << nameArr[id] << L"\n";
-							Sleep(1500);
-							break;
-						}
-						else
-						{
-							Err();
+
+							if (choose == L"1")
+							{
+								std::wcout << L"Успешно списан\n\n";
+								countArr[id] -= count;
+								currentStorageSize -= count;
+								Sleep(1500);
+								break;
+							}
+							else if (choose == L"2")
+							{
+								std::wcout << L"Отмена списания " << nameArr[id] << L"\n";
+								Sleep(1500);
+								break;
+							}
+							else
+							{
+								Err();
+							}
 						}
 					}
 				}
@@ -340,27 +342,28 @@ void ChangePrice()
 						while (true)
 						{
 							system("cls");std::wcout << nameArr[id] << L"\t" << priceArr[id]
-								<< L" ------> " << price<< L"\n\n"
+								<< L" ------> " << price << L"\n\n"
 								<< L"Подтвердить?\n1 - Да\n2 - Нет\n\nВвод: ";
 							Getline(choose);
-						}
-						if (choose == L"1")
-						{
-							std::wcout << L"Успешно изменена цена\n\n";
-							priceArr[id] = price;
-							// :)
-							Sleep(1500);
-							break;
-						}
-						else if (choose == L"2")
-						{
-							std::wcout << L"Отмена изменения цены " << nameArr[id] << L"\n";
-							Sleep(1500);
-							break;
-						}
-						else
-						{
-							Err();
+
+							if (choose == L"1")
+							{
+								std::wcout << L"Успешно изменена цена\n\n";
+								priceArr[id] = price;
+								// :)
+								Sleep(1500);
+								break;
+							}
+							else if (choose == L"2")
+							{
+								std::wcout << L"Отмена изменения цены " << nameArr[id] << L"\n";
+								Sleep(1500);
+								break;
+							}
+							else
+							{
+								Err();
+							}
 						}
 					}
 				}
@@ -400,7 +403,7 @@ void ChangeStorage()
 		}
 		else if (choose == L"4")
 		{
-			RemoveProduct();
+			ChangeStorageLimits();
 		}
 		else if (choose == L"5")
 		{
@@ -436,6 +439,7 @@ void AddNewProduct()
 		{
 			std::wcout << L"Ошибка длинны названия товара\nДопустимое значение от 3 до 40 символов\n\n";
 			Sleep(1500);
+			continue;
 		}
 		if (IsNotSame(chooseName, nameArr, sizeSt))
 		{
@@ -444,7 +448,8 @@ void AddNewProduct()
 		else
 		{
 			std::wcout << L"Данный товар уже есть на складе\n\n";
-
+			Sleep(1500);
+			continue;
 		}
 		while (true)
 		{
@@ -461,7 +466,7 @@ void AddNewProduct()
 			}
 			if (IsNumber(chooseCount))
 			{
-				size_t count = std::stoull(chooseCount);
+				count = std::stoull(chooseCount);
 				if (count < 0 || count > maxStorageSize - currentStorageSize)
 				{
 					std::wcout << L"Некорректное кол-во! на складе осталось "
@@ -473,77 +478,75 @@ void AddNewProduct()
 					break;
 				}
 			}
+		}
 
-			while (true)
+		while (true)
+		{
+			system("cls");
+			std::wcout << L"\nВведите цену нового товара или \"exit\" для выхода: \n\n";
+			Getline(choosePrice);
+			if (choosePrice == L"exit" || choosePrice == L"Exit")
 			{
-				system("cls");
-				std::wcout << L"\nВведите цену нового товара или \"exit\" для выхода: \n\n";
-				Getline(choosePrice);
-				if (choosePrice == L"exit" || choosePrice == L"Exit")
+				std::wcout << L"Отмена добавления нового товара\n\n";
+				Sleep(1500);
+				return;
+			}
+			if (IsNumber(choosePrice))
+			{
+				price = std::stod(choosePrice);
 				{
-					std::wcout << L"Отмена добавления нового товара\n\n";
-					Sleep(1500);
-					return;
-				}
-				if (IsNumber(choosePrice))
-				{
-					price = std::stod(choosePrice);
+					if (price < 0 || price > maxPrice)
 					{
-						if (price < 0 || price > maxPrice)
-						{
-							std::wcout << L"Некорректное цена! Максимально возможная цена "
-								<< maxPrice << L"рублей\n\n";
-							Sleep(2000);
-						}
-						else
-						{
-							break;
-						}
+						std::wcout << L"Некорректное цена! Максимально возможная цена "
+							<< maxPrice << L"рублей\n\n";
+						Sleep(2000);
+					}
+					else
+					{
+						break;
 					}
 				}
-
-
 			}
 
-			while (true)
+
+		}
+
+		while (true)
+		{
+			system("cls");
+			std::wcout << L"Новый товар: " << chooseName << L"\n" << L"Количество: " << count << L"\n"
+				<< L"Цена: " << price << L"\n\n" << L"Подтвердить?\n1 - Да\n2 - Нет\n\nВвод: ";
+			Getline(choose);
+			if (choose == L"1")
 			{
-				system("cls");
-				std::wcout << L"Новый товар: " << chooseName << L"\n" << L"Количество: " << count << L"\n"
-					<< L"Цена: " << price << L"\n\n" << L"Подтвердить?\n1 - Да\n2 - Нет\n\nВвод: ";
-				Getline(choose);
-				if (choose == L"1")
-				{
-					std::wcout << "Загрузка новых товаров в бд....";
-					Sleep(1000);
-					ArrPushBack(idArr, sizeSt);
-					ArrPushBack(nameArr, sizeSt);
-					ArrPushBack(countArr, sizeSt);
-					ArrPushBack(priceArr, sizeSt);
-					sizeSt++;
-					idArr[sizeSt - 1] = sizeSt;
-					nameArr[sizeSt - 1] = chooseName;
-					countArr[sizeSt - 1] = count;
-					priceArr[sizeSt - 1] = price;
-					currentStorageSize += count;
-					//:3
-					std::wcout << "\n\nНовый товар успешно добавлен!\n\n";
-					Sleep(1000);
-					break;
-				}
-				else if (choose == L"2")
-				{
-					std::wcout << L"Отмена\n\n";
-					Sleep(1000);
-					break;
-				}
-				else
-				{
-					Err();
-				}
-
+				std::wcout << L"Загрузка новых товаров в бд....";
+				Sleep(1000);
+				ArrPushBack(idArr, sizeSt);
+				ArrPushBack(nameArr, sizeSt);
+				ArrPushBack(countArr, sizeSt);
+				ArrPushBack(priceArr, sizeSt);
+				sizeSt++;
+				idArr[sizeSt - 1] = sizeSt;
+				nameArr[sizeSt - 1] = chooseName;
+				countArr[sizeSt - 1] = count;
+				priceArr[sizeSt - 1] = price;
+				currentStorageSize += count;
+				//:3
+				std::wcout << L"\n\nНовый товар успешно добавлен!\n\n";
+				Sleep(1000);
+				return;
 			}
-	}
-	
+			else if (choose == L"2")
+			{
+				std::wcout << L"Отмена\n\n";
+				Sleep(1000);
+				return;
+			}
+			else
+			{
+				Err();
+			}
+		}
 	}
 }
 
@@ -574,6 +577,8 @@ void ChangeProductName()
 			}
 			else
 			{
+				std::wcout << L"Введите новое название или \"exit\" для выхода: ";
+				Getline(chooseName);
 				if (chooseName == L"exit" || chooseName == L"Exit")
 				{
 					std::wcout << L"Отмена дпереименования товара\n\n";
@@ -591,30 +596,31 @@ void ChangeProductName()
 				}
 				else
 				{
-					
+
 					while (true)
 					{
 						system("cls");std::wcout << nameArr[id] << L"\t" << countArr[id]
 							<< L" ------> " << chooseName << L"\n\n"
 							<< L"Подтвердить?\n1 - Да\n2 - Нет\n\nВвод: ";
 						Getline(choose);
-					}
-					if (choose == L"1")
-					{
-						std::wcout << L"Успешно пополнен\n\n";
-						nameArr[id] = chooseName;
-						Sleep(1500);
-						break;
-					}
-					else if (choose == L"2")
-					{
-						std::wcout << L"Отмена переименования " << nameArr[id] << L"\n";
-						Sleep(1500);
-						break;
-					}
-					else
-					{
-						Err();
+
+						if (choose == L"1")
+						{
+							std::wcout << L"Успешно пополнен\n\n";
+							nameArr[id] = chooseName;
+							Sleep(1500);
+							break;
+						}
+						else if (choose == L"2")
+						{
+							std::wcout << L"Отмена переименования " << nameArr[id] << L"\n";
+							Sleep(1500);
+							break;
+						}
+						else
+						{
+							Err();
+						}
 					}
 				}
 			}
@@ -649,7 +655,7 @@ void DeleteProduct()
 			}
 			else
 			{
-				std::wcout << L"Подтвердите удаление товара: " << nameArr[id] << 
+				std::wcout << L"Подтвердите удаление товара: " << nameArr[id] <<
 					L"\nВведите пароль суперадмина: ";
 				Getline(pass);
 				if (pass == passArr[0])
@@ -668,7 +674,7 @@ void DeleteProduct()
 					ArrDeleteByIndex(countArr, sizeSt, id);
 					ArrDeleteByIndex(priceArr, sizeSt, id);
 					sizeSt--;
-					
+
 					// :)
 					for (size_t i = 0; i < sizeSt; i++)
 					{

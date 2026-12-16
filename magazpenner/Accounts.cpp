@@ -73,7 +73,7 @@ void ChangeAccount()
 		std::wcout << L"2 - Показать всех сотрудников\n";
 		std::wcout << L"3 - Изменить пароль\n";
 		std::wcout << L"4 - Изменить уровни доступа\n";
-		std::wcout << L"6 - Редактировать премии и штрафы сотрудников\n";
+		std::wcout << L"5 - Редактировать премии и штрафы сотрудников\n";
 		std::wcout << L"6 - Удалить аккаунт\n";
 		std::wcout << L"7 - Выход\n";
 		std::wcout << L"Ввод: ";
@@ -97,7 +97,7 @@ void ChangeAccount()
 		}
 		else if (choose == L"5")
 		{
-			//to do
+			ChangeFine();
 		}
 		else if (choose == L"6")
 		{
@@ -153,7 +153,7 @@ void CreateNewAccount()
 				Sleep(1500);
 				return;
 			}
-			if (CheakLogin(choosePass))
+			if (CheakPass(choosePass))
 			{
 				break;
 			}
@@ -231,7 +231,7 @@ void CreateNewAccount()
 					awardArr[userSize - 1] = 0.0;
 					std::wcout << L"\n\nУчётная запись создана\n";
 					Sleep(1500);
-					break;
+					return;
 			}
 			else if (choose == L"2")
 			{
@@ -261,7 +261,7 @@ void ChangePass()
 		}
 		else if (currentStatus == L"Admin")
 		{
-			ShowUsers();
+			ShowUsers(1);
 		}
 		else
 		{
@@ -308,8 +308,7 @@ void ChangePass()
 			while (true)
 			{
 				system("cls");
-				std::wcout << passArr[id] << L"\t" << newPass[id]
-					<< L" ------> " << newPass << L"\n\n"
+				std::wcout << passArr[id] << L" ------> " << newPass << L"\n\n"
 					<< L"Подтвердить?\n1 - Да\n2 - Нет\n\nВвод: ";
 				Getline(choose);
 				if (choose == L"1")
@@ -525,7 +524,8 @@ void DeleteAccount()
 
 void ChangeFine()
 {
-	std::wstring chooseId, choose, chooseStatus;
+	std::wstring chooseId, chooseFine;
+	double fine = 0.0;
 	int id = 0;
 	while (true)
 	{
@@ -561,7 +561,7 @@ void ChangeFine()
 				if (IsNumber(chooseFine))
 				{
 					fine = std::stod(chooseFine);
-					if (fine < 0 || 20000 - fineArr[id])
+					if (fine < 0 || fine > 20000 - fineArr[id])
 					{
 						Err();
 					}
@@ -581,19 +581,19 @@ void ChangeFine()
 
 void CreateSet()
 {
-	for (wchar_t i = L'0'; i < L'9'; i++)
+	for (wchar_t i = L'0'; i <= L'9'; i++)
 	{
 		loginSymbols.insert(i);
 	}
-	for (wchar_t i = L'A'; i < L'Z'; i++)
+	for (wchar_t i = L'A'; i <= L'Z'; i++)
 	{
 		loginSymbols.insert(i);
 	}
-	for (wchar_t i = L'a'; i < L'z'; i++)
+	for (wchar_t i = L'a'; i <= L'z'; i++)
 	{
 		loginSymbols.insert(i);
 	}
-	for (wchar_t i = L'!'; i < L'~'; i++)
+	for (wchar_t i = L'!'; i <= L'~'; i++)
 	{
 		passSymbols.insert(i);
 	}
@@ -619,7 +619,7 @@ bool CheakLogin(const std::wstring& login)
 	int count = 0;
 	for (size_t i = 0; i < login.size(); i++)
 	{
-		if (loginSymbols.count(login[1]))
+		if (!loginSymbols.count(login[i]))
 		{
 			std::wcout << L"Неккоректные символы в логине!\nДопустимые символы: A-Z, a-z, 0-9\n\n";
 			Sleep(1500);
@@ -655,7 +655,7 @@ bool CheakPass(const std::wstring& pass)
 	int SymbolCount = 0, letterCount = 0, letterCapCount = 0, numberCount = 0;
 	for (size_t i = 0; i < pass.size(); i++)
 	{
-		if (!loginSymbols.count(pass[1]))
+		if (!loginSymbols.count(pass[i]))
 		{
 			std::wcout << L"Неккоректные символы в пароле!" 
 				<< "\nДопустимые символы : A - Z, a - z, 0 - 9 + спецсимволы\n\n";

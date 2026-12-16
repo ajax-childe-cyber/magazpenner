@@ -94,7 +94,7 @@ void Selling()
 
 						if (cardChance <= chance)
 						{
-							for (size_t i = 5; i < 5; i--)
+							for (size_t i = 5; i > 0; i--)
 							{
 								Beep(i * 100, 500);
 								std::wcout << i << L" ";
@@ -106,7 +106,7 @@ void Selling()
 						}
 						else
 						{
-							for (size_t i = 5; i < 5; i--)
+							for (size_t i = 5; i > 0; i--)
 							{
 								Beep(500, 500);
 								std::wcout << i << L" ";
@@ -129,7 +129,7 @@ void Selling()
 					{
 						break;
 					}
-					else if ((choose == L"Imba" || choose == L"imba") && (currentStatus == L"Superadmin" || currentStatus == L"Superadmin"))
+					else if ((choose == L"Imba" || choose == L"imba") && (currentStatus == L"Superadmin" || currentStatus == L"Admin"))
 					{
 						std::wcout << L"Чек оплачен\n";
 						Sleep(500);
@@ -137,6 +137,8 @@ void Selling()
 						{
 							currentStorageSize -= countArrCheck[i];
 						}
+						CheckArrDeleter();
+						return;
 					}
 					else
 					{
@@ -146,13 +148,13 @@ void Selling()
 			}
 			else if (choose == L"2")
 			{
-				break;
+				continue;
 			}
 			else if (choose == L"3")
 			{
 				for (size_t i = 0; i < checkSize; i++)
 				{
-						countArr[idArrCheck[i]] += countArrCheck[i];
+					countArr[idArrCheck[i] - 1] += countArrCheck[i];
 				}
 				CheckArrDeleter();
 				std::wcout << L"Отмена покупки\n";
@@ -175,7 +177,7 @@ void Selling()
 			else
 			{
 				std::wcout << L"Введите кол-во товара для покупки или \"0\" для выбора другого товара: ";
-				Getline(chooseId);
+				Getline(chooseCount);
 				if (chooseCount == L"0")
 				{
 					std::wcout << L"Отмена\n";
@@ -209,7 +211,7 @@ void Selling()
 							priceArrCheck[checkSize - 1] = priceArr[id];
 							totalPriceArrCheck[checkSize - 1] = priceArr[id] * count;
 							countArr[id] -= count;
-							totalSum = priceArr[id] * count;
+							totalSum += priceArr[id] * count;
 						}
 						else
 						{
@@ -258,6 +260,8 @@ void CheckArrDeleter()
 	countArrCheck = nullptr;
 	priceArrCheck = nullptr;
 	totalPriceArrCheck = nullptr;
+
+	checkSize = 0;
 }
 
 void ShowIncome()

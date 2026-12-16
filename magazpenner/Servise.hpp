@@ -31,7 +31,7 @@ void ArrPushBack(ArrType*& arr, size_t size)
 {
 	size++;
 	ArrType* temp = new ArrType[size];
-	for (size_t i = 0; i < size; i++)
+	for (size_t i = 0; i < size - 1; i++)
 	{
 		temp[i] = arr[i];
 	}

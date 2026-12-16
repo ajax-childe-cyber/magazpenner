@@ -5,6 +5,7 @@
 void Start()
 {
 	srand(time(NULL));
+	cashBox = rand() % 5000 + 10000;
 	while (true)
 	{
 		if (Login()) 
@@ -95,7 +96,7 @@ bool LoginOut()
 		}
 		else
 		{
-			Err;
+			Err();
 		}
 	}
 }
@@ -149,7 +150,7 @@ void SuperAdminMenu()
 		}
 		else if (choose == L"8")
 		{
-			ChangeStorageLimits();
+			ShowIncome();
 		}
 		else if (choose == L"9")
 		{
@@ -205,7 +206,7 @@ void AdminMenu()
 			}
 			else if (choose == L"6")
 			{
-				ChangeStorageLimits();
+				ShowIncome();
 			}
 			else if (choose == L"7")
 			{
@@ -247,7 +248,7 @@ void UserMenu()
 		}
 		else if (choose == L"3")
 		{
-			ChangeStorageLimits();
+			ShowIncome();
 		}
 		else if (choose == L"4")
 		{
