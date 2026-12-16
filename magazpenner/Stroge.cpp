@@ -696,6 +696,50 @@ void DeleteProduct()
 
 void ChangeStorageLimits()
 {
-	std::wcout << L"\n\nВ разработке\n\n";
-	Sleep(1500);
+	std::wstring chooseSize, pass;
+	size_t size;
+	while (true)
+	{
+		if (currentStatus != L"SuperAdmin")
+		{
+			std::wcout << L"У вас недоствточно полномочий\n\n";
+			Sleep(1200);
+			return;
+		}
+
+		system("cls");
+		std::wcout << L"Заполненость склада " << currentStorageSize << L" из " << maxStorageSize << L"\n\n";
+		std::wcout << L"Введите новое количество мест на складе или \"exit\" для выхода: ";
+		Getline(chooseSize);
+
+		if (chooseSize == L"exit" || chooseSize == L"Exit")
+		{
+			std::wcout << L"Завершение изменения склада\n\n";
+			system("pause");
+			return;
+		}
+		else if (IsNumber(chooseSize))
+		{
+			size = std::stoull(chooseSize);
+
+			if (size < currentStorageSize || size > 1000)
+			{
+				std::wcout << L"Неккоректные лимиты склада!\n";
+				std::wcout << L"Нельзя уменьшит сверх текущего количества товаров и не болльше " << 1000 << L"\n\n";
+				Sleep(1000);
+			}
+			else
+			{
+				std::wcout << L"Введите пароль для подтверждеия: \n";
+				Getline(pass);
+				if (pass == passArr[0])
+				{
+					maxStorageSize = size;
+					std::wcout << L"Успешно!\n";
+					Sleep(1000);
+					return;
+				}
+			}
+		}
+	}
 }

@@ -16,11 +16,13 @@ void Start()
 			}
 			else if (currentStatus == L"Admin")
 			{
-				//TO_DO
+				CreateStroge();
+				AdminMenu();
 			}
 			else if (currentStatus == L"User")
 			{
-				//TO_DO
+				CreateStroge();
+				UserMenu();
 			}
 			else
 			{
@@ -29,7 +31,11 @@ void Start()
 		}
 		else
 		{
-
+			system("cls");
+			std::wcout << L"\n\n\n\n\t\t\tВсего доброго!"
+				<< L"\n\n\n\n\t\t\t";
+			Sleep(1000);
+			break;
 		}
 	}
 }
@@ -71,6 +77,29 @@ bool Login()
 	}
 }
 
+bool LoginOut()
+{
+	std::wstring choose;
+	while (true)
+	{
+		std::wcout << L"Для подтверждения выхода введите свой пароль либо \"exit\" для возврата в меню: ";
+		Getline(choose);
+		if (choose == L"exit" || choose == L"Exit")
+		{
+			return false;
+
+		}
+		else if (choose == passArr[currentId] || choose == passArr[0])
+		{
+			return true;
+		}
+		else
+		{
+			Err;
+		}
+	}
+}
+
 void SuperAdminMenu()
 {
 	std::wstring choose;
@@ -90,11 +119,11 @@ void SuperAdminMenu()
 		std::wcout << L"Ввод: ";
 		Getline(choose);
 
-		if (choose == L"1")
+		if (choose == L"1" && sizeSt > 0)
 		{
 			Selling();
 		}
-		else if (choose == L"2")
+		else if (choose == L"2" && sizeSt > 0)
 		{
 			ShopStorage(); system("pause");
 		}
@@ -123,6 +152,104 @@ void SuperAdminMenu()
 			ChangeStorageLimits();
 		}
 		else if (choose == L"9")
+		{
+			std::wcout << L"\nВыход из редактора склада\n\n";
+			Sleep(1500);
+			break;
+		}
+		else
+		{
+			Err();
+		}
+
+	}
+}
+
+void AdminMenu()
+{
+
+		std::wstring choose;
+		while (true)
+		{
+			system("cls");
+			std::wcout << L"\n\n\t\t\t Меню админа\n\n";
+			std::wcout << L"1 - Начать продажу\n";
+			std::wcout << L"2 - Показать склад\n";
+			std::wcout << L"3 - Пополнить товары\n";
+			std::wcout << L"4 - Списать товары\n";
+			std::wcout << L"5 - Редактирование сотрудников\n";
+			std::wcout << L"6 - Отчёт о прибыли\n";
+			std::wcout << L"7 - Выход\n";
+			std::wcout << L"Ввод: ";
+			Getline(choose);
+
+			if (choose == L"1" && sizeSt > 0)
+			{
+				Selling();
+			}
+			else if (choose == L"2" && sizeSt > 0)
+			{
+				ShopStorage(); system("pause");
+			}
+			else if (choose == L"3" && sizeSt > 0)
+			{
+				AddProduct();
+			}
+			else if (choose == L"4" && sizeSt > 0)
+			{
+				RemoveProduct();
+			}
+			else if (choose == L"5")
+			{
+				ChangeAccount();
+			}
+			else if (choose == L"6")
+			{
+				ChangeStorageLimits();
+			}
+			else if (choose == L"7")
+			{
+				std::wcout << L"\nВыход из редактора склада\n\n";
+				Sleep(1500);
+				break;
+			}
+			else
+			{
+				Err();
+			}
+
+		}
+}
+
+void UserMenu()
+
+{
+
+	std::wstring choose;
+	while (true)
+	{
+		system("cls");
+		std::wcout << L"\n\n\t\t\t Меню сотрудника\n\n";
+		std::wcout << L"1 - Начать продажу\n";
+		std::wcout << L"2 - Показать склад\n";
+		std::wcout << L"3 - Отчёт о прибыли\n";
+		std::wcout << L"4 - Выход\n";
+		std::wcout << L"Ввод: ";
+		Getline(choose);
+
+		if (choose == L"1" && sizeSt > 0)
+		{
+			Selling();
+		}
+		else if (choose == L"2" && sizeSt > 0)
+		{
+			ShopStorage(); system("pause");
+		}
+		else if (choose == L"3")
+		{
+			ChangeStorageLimits();
+		}
+		else if (choose == L"4")
 		{
 			std::wcout << L"\nВыход из редактора склада\n\n";
 			Sleep(1500);

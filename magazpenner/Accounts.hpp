@@ -33,6 +33,8 @@ void CreateNewAccount();
 void ChangePass();
 void ChangeStatus();
 void DeleteAccount();
+void ChangeFine();
+void ChangeStorageLimits();
 
 
 void CreateSet();

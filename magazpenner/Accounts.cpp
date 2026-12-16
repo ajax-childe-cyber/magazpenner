@@ -523,6 +523,61 @@ void DeleteAccount()
 	}
 }
 
+void ChangeFine()
+{
+	std::wstring chooseId, choose, chooseStatus;
+	int id = 0;
+	while (true)
+	{
+		if (currentStatus != L"SuperAdmin")
+		{
+			std::wcout << L"У вас недоствточно полномочий\n\n";
+			Sleep(1200);
+			return;
+		}
+		ShowUsers(1);
+
+		std::wcout << L"Введите id пользователя или \"exit\" для выхода: ";
+		Getline(chooseId);
+
+		if (chooseId == L"exit" || chooseId == L"Exit")
+		{
+			std::wcout << L"Завершение выдачи штрафа\n\n";
+			system("pause");
+			return;
+		}
+		else if (IsNumber(chooseId))
+		{
+			int id = std::stoi(chooseId);
+
+			if (id < 1 || id > userSize - 1)
+			{
+				Err();
+			}
+			else
+			{
+				std::wcout << L"Введите сумму штрафа: ";
+				Getline(chooseFine);
+				if (IsNumber(chooseFine))
+				{
+					fine = std::stod(chooseFine);
+					if (fine < 0 || 20000 - fineArr[id])
+					{
+						Err();
+					}
+					else
+					{
+						std::wcout << L"Штраф успешно выдан ";
+						fineArr[id] += fine;
+						Sleep(1000);
+					}
+				}
+
+			}
+		}
+	}
+}
+
 
 void CreateSet()
 {
