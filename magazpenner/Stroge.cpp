@@ -14,18 +14,18 @@ void CreateStroge(int mode)
 {
 	if (mode == 0 && !isCtorageCreated)
 	{
-		const size_t staticSize = 10;
-		size_t idArrStatic[staticSize]{ 1,2,3,4,5,6,7,8,9,10 };
+		const size_t staticSize = 11;
+		size_t idArrStatic[staticSize]{ 1,2,3,4,5,6,7,8,9,10,11 };
 		std::wstring nameArrStatic[staticSize]
 		{
 			L"Длинный красный парик",L"Короткий блондинистый парик",L"Парик средней длинны зеленого цвета",
 			L"Каркасный парик на Соника", L"Полу-каркасный парик на Мадоку",L"Парик с краевой на Акиру",
 			L"Парик с подсветкой на Мавуику", L"Черно-белый парик",L"Парик из пряжи на Рагату",
-			L"Сверкающая лысина"
+			L"Сверкающая лысина", L"Бахилы"
 		};
-		size_t countArrStatic[staticSize]{ 10, 25, 7, 1, 2, 3, 1, 5, 1, 50 };
+		size_t countArrStatic[staticSize]{ 10, 25, 7, 1, 2, 3, 1, 5, 1, 50, 50 };
 		double priceArrStatic[staticSize]{ 1000, 700, 1500, 10000, 7500, 2000,
-			25000, 1200, 3000, 120 };
+			25000, 1200, 3000, 120, 50 };
 
 		sizeSt = staticSize;
 		idArr = new size_t[sizeSt];
@@ -45,9 +45,42 @@ void CreateStroge(int mode)
 		}
 		isCtorageCreated = true;
 	}
-	else if (mode == 1)
+	else if (mode == 1 && !isCtorageCreated)
 	{
-		//to do
+		std::wstring choose;
+
+		sizeSt = 0;
+		currentStorageSize = 0;
+		isCtorageCreated = true;
+
+		while (true)
+		{
+			system("cls");
+			std::wcout << L"Создание нового склада. Товаров: " << sizeSt << L"\n\n"
+				<< L"1 - Добавить товар\n2 - Завершить создание склада\n\nВвод: ";
+			Getline(choose);
+
+			if (choose == L"1")
+			{
+				AddNewProduct();
+			}
+			else if (choose == L"2")
+			{
+				if (sizeSt == 0)
+				{
+					std::wcout << L"Добавьте хотя бы один товар\n";
+					Sleep(1500);
+				}
+				else
+				{
+					return;
+				}
+			}
+			else
+			{
+				Err();
+			}
+		}
 	}
 	else
 	{
@@ -441,11 +474,7 @@ void AddNewProduct()
 			Sleep(1500);
 			continue;
 		}
-		if (IsNotSame(chooseName, nameArr, sizeSt))
-		{
-			break;
-		}
-		else
+		if (!IsNotSame(chooseName, nameArr, sizeSt))
 		{
 			std::wcout << L"Данный товар уже есть на складе\n\n";
 			Sleep(1500);

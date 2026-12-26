@@ -2,6 +2,40 @@
 #include "Sellings.hpp"
 
 
+void ChooseStorage()
+{
+	std::wstring choose;
+
+	if (isCtorageCreated)
+	{
+		return;
+	}
+
+	while (true)
+	{
+		system("cls");
+		std::wcout << L"\n\n\t\t\t Выбор склада\n\n"
+			<< L"1 - Использовать готовый склад\n"
+			<< L"2 - Создать пустой склад\n\nВвод: ";
+		Getline(choose);
+
+		if (choose == L"1")
+		{
+			CreateStroge();
+			return;
+		}
+		else if (choose == L"2")
+		{
+			CreateStroge(1);
+			return;
+		}
+		else
+		{
+			Err();
+		}
+	}
+}
+
 void Start()
 {
 	srand(time(NULL));
@@ -12,7 +46,7 @@ void Start()
 		{
 			if (currentStatus == L"SuperAdmin")
 			{
-				CreateStroge();
+				ChooseStorage();
 				SuperAdminMenu();
 			}
 			else if (currentStatus == L"Admin")

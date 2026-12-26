@@ -10,6 +10,8 @@ double* totalPriceArrCheck = nullptr;
 double cashIncome = 0.0;
 double nonCashIncome = 0.0;
 double cashBox = rand() % 5000 + 10000;
+int discountRate = 0;
+std::wstring discountName;
 
 void Selling()
 {
@@ -17,7 +19,7 @@ void Selling()
 	size_t count;
 	int id = 0, cardChance = 0, chance = 0, SleepTimer = 0;
 	bool isSellingBegin = false;
-	double totalSum = 0;
+	double totalSum = 0, fullSum = 0;
 	double money = 0;
 
 
@@ -35,12 +37,79 @@ void Selling()
 		}
 		else if (chooseId == L"exit" || chooseId == L"Exit")
 		{
+			totalSum = ApplyDiscount(fullSum);
 			system("cls");
 			PrintCheck(totalSum);
 			std::wcout << L"Подтвердить покупку?\n1 - Да\n2 - Добавить ещё товары\n3 - отмена покупки\n\n";
 			Getline(choose);
 			if (choose == L"1")
 			{
+				int shoeId = -1;
+				for (size_t i = 0; i < sizeSt; i++)
+				{
+					if (nameArr[i] == L"Бахилы")
+					{
+						shoeId = i;
+						break;
+					}
+				}
+
+				if (shoeId >= 0 && countArr[shoeId] > 0)
+				{
+					bool hasShoe = false;
+					for (size_t i = 0; i < checkSize; i++)
+					{
+						if (idArrCheck[i] == idArr[shoeId])
+						{
+							hasShoe = true;
+							break;
+						}
+					}
+
+					if (!hasShoe)
+					{
+						double shoePrice = priceArr[shoeId];
+						while (true)
+						{
+							system("cls");
+							std::wcout << L"В чеке нет бахил. Добавить пару за " << shoePrice
+								<< L" руб.?\n1 - Да\n2 - Нет\n\nВвод: ";
+							Getline(choose);
+							if (choose == L"1")
+							{
+								break;
+							}
+							else if (choose == L"2")
+							{
+								shoePrice *= 2;
+								std::wcout << L"Какой ещё нет?? Напрудить мне тут решили?!?! иш, вот тебе бахилы по двойной цене!\n";
+								Sleep(1500);
+								break;
+							}
+							else
+							{
+								Err();
+							}
+						}
+
+						ArrPushBack(idArrCheck, checkSize);
+						ArrPushBack(nameArrCheck, checkSize);
+						ArrPushBack(countArrCheck, checkSize);
+						ArrPushBack(priceArrCheck, checkSize);
+						ArrPushBack(totalPriceArrCheck, checkSize);
+
+						checkSize++;
+
+						idArrCheck[checkSize - 1] = idArr[shoeId];
+						nameArrCheck[checkSize - 1] = nameArr[shoeId];
+						countArrCheck[checkSize - 1] = 1;
+						priceArrCheck[checkSize - 1] = shoePrice;
+						totalPriceArrCheck[checkSize - 1] = shoePrice;
+						countArr[shoeId] -= 1;
+						fullSum += shoePrice;
+					}
+				}
+				totalSum = ApplyDiscount(fullSum);
 				while (true)
 				{
 					system("cls");
@@ -129,7 +198,7 @@ void Selling()
 					{
 						break;
 					}
-					else if ((choose == L"Imba" || choose == L"imba") && (currentStatus == L"Superadmin" || currentStatus == L"Admin"))
+					else if ((choose == L"Imba" || choose == L"imba") && (currentStatus == L"SuperAdmin" || currentStatus == L"Admin"))
 					{
 						std::wcout << L"Чек оплачен\n";
 						Sleep(500);
@@ -211,14 +280,14 @@ void Selling()
 							priceArrCheck[checkSize - 1] = priceArr[id];
 							totalPriceArrCheck[checkSize - 1] = priceArr[id] * count;
 							countArr[id] -= count;
-							totalSum += priceArr[id] * count;
+							fullSum += priceArr[id] * count;
 						}
 						else
 						{
 							countArrCheck[checkId] += count;
 							totalPriceArrCheck[checkId] += count * priceArr[id];
 							countArr[id] -= count;
-							totalSum += count * priceArr[id];
+							fullSum += count * priceArr[id];
 						}
 						std::wcout << L"Товар  добавлен в чек\n";
 						Sleep(500);
@@ -245,6 +314,11 @@ void PrintCheck(const double& totalSum)
 			<< priceArrCheck[i] << L"\t\t" << countArrCheck[i] << L"\t\t"
 			<< totalPriceArrCheck[i] << L"\n";
 	}
+	if (discountRate > 0)
+	{
+		std::wcout << L"\n" << discountName << L": " << discountRate << L"%\n";
+	}
+	std::wcout << L"К оплате: " << totalSum << L"\n\n";
 }
 
 void CheckArrDeleter()
@@ -275,4 +349,64 @@ void ShowIncome()
 	std::wcout << L"Ваши штрафы " << fineArr[currentId] << L"\n\n";
 	std::wcout << L"Общий доход за смену " << cashIncome + nonCashIncome << L"\n";
 	system("pause");
+}
+
+int VolumeDiscount(double sum)
+{
+	if (sum >= 5000)
+	{
+		return 5;
+	}
+	else
+	{
+		return 0;
+	}
+}
+
+int CountDiscount()
+{
+
+	size_t maxCount = 0;
+
+	for (size_t i = 0; i < checkSize; i++)
+	{
+		if (countArrCheck[i] > maxCount)
+		{
+			maxCount = countArrCheck[i];
+		}
+	}
+
+	if (maxCount > 10)
+	{
+		maxCount = 10;
+	}
+
+	return maxCount;
+}
+
+double ApplyDiscount(double sum)
+{
+	int a = VolumeDiscount(sum);
+	int b = CountDiscount();
+
+	discountRate = a + b;
+
+	if (a > 0 && b > 0)
+	{
+		discountName = L"Скидка за объём + скидка за количество";
+	}
+	else if (a > 0)
+	{
+		discountName = L"Скидка за объём";
+	}
+	else if (b > 0)
+	{
+		discountName = L"Скидка за количество";
+	}
+	else
+	{
+		discountName = L"";
+	}
+
+	return sum * (100 - discountRate) / 100;
 }

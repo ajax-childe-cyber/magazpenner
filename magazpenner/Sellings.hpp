@@ -17,7 +17,9 @@ void Selling();
 void PrintCheck(const double& totalSum);
 void CheckArrDeleter();
 void ShowIncome();
-
+int VolumeDiscount(double sum);
+int CountDiscount();
+double ApplyDiscount(double sum);
 
 
 
